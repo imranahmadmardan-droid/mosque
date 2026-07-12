@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1a5c2e" rx="50"/>
+  <g transform="translate(256, 256)">
+    <!-- Mosque Dome -->
+    <ellipse cx="0" cy="-60" rx="100" ry="80" fill="#c9a227"/>
+    <rect x="-100" y="-60" width="200" height="80" fill="#c9a227"/>
+    <!-- Crescent -->
+    <circle cx="0" cy="-160" r="25" fill="#c9a227"/>
+    <circle cx="8" cy="-168" r="20" fill="#1a5c2e"/>
+    <!-- Minarets -->
+    <rect x="-140" y="-80" width="30" height="120" fill="#c9a227"/>
+    <rect x="110" y="-80" width="30" height="120" fill="#c9a227"/>
+    <!-- Base -->
+    <rect x="-120" y="20" width="240" height="60" fill="#c9a227"/>
+    <!-- Door -->
+    <rect x="-25" y="-20" width="50" height="80" fill="#1a5c2e" rx="25"/>
+  </g>
+  <text x="256" y="420" font-family="Arial" font-size="48" fill="white" text-anchor="middle" font-weight="bold">مسجد اللہ اکبر</text>
+</svg>

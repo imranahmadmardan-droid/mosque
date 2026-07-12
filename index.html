@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a5c2e">
+    <meta name="description" content="مسجد اللہ اکبر - حساب کتاب میکجر">
+    <title>مسجد اللہ اکبر - حساب کتاب</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="mosque-icon">🕌</div>
+            <h1>مسجد اللہ اکبر</h1>
+            <p class="subtitle">حساب کتاب میکجر</p>
+            <div class="login-form">
+                <input type="password" id="loginPassword" placeholder="پاس ورڈ درج کریں" class="input-field">
+                <button onclick="login()" class="btn btn-primary btn-full">لاگ ان</button>
+                <p class="login-hint">ڈیفالٹ پاس ورڈ: admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🕌 مسجد اللہ اکبر</h1>
+                <div class="header-actions">
+                    <span id="currentUser" class="user-badge">ایڈمین</span>
+                    <button onclick="showSettings()" class="icon-btn">⚙️</button>
+                    <button onclick="logout()" class="icon-btn">🚪</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="page active">
+            <div class="summary-cards">
+                <div class="card card-green">
+                    <div class="card-icon">💰</div>
+                    <div class="card-info">
+                        <span class="card-label">کل آمدنی</span>
+                        <span id="totalIncome" class="card-value">0</span>
+                    </div>
+                </div>
+                <div class="card card-red">
+                    <div class="card-icon">💸</div>
+                    <div class="card-info">
+                        <span class="card-label">کل خرچ</span>
+                        <span id="totalExpense" class="card-value">0</span>
+                    </div>
+                </div>
+                <div class="card card-blue">
+                    <div class="card-icon">🏦</div>
+                    <div class="card-info">
+                        <span class="card-label">بقایا رقم</span>
+                        <span id="balance" class="card-value">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 ماہانہ خلاصہ</h2>
+                <div class="month-selector">
+                    <button onclick="changeMonth(-1)" class="btn btn-sm">◀️</button>
+                    <span id="currentMonth" class="month-label"></span>
+                    <button onclick="changeMonth(1)" class="btn btn-sm">▶️</button>
+                </div>
+                <div id="monthlySummary" class="monthly-summary"></div>
+            </div>
+
+            <div class="section">
+                <h2>📝 حالیہ ت transactions</h2>
+                <div id="recentTransactions" class="transactions-list"></div>
+            </div>
+        </div>
+
+        <!-- Income Page -->
+        <div id="incomePage" class="page">
+            <div class="section">
+                <h2>💵 آمدنی شامل کریں</h2>
+                <div class="form-group">
+                    <label>آمدنی کی قسم</label>
+                    <select id="incomeType" class="input-field">
+                        <option value="monthly">ماہانہ چندہ</option>
+                        <option value="friday">جمعہ چندہ</option>
+                        <option value="voluntary">تعاون</option>
+                        <option value="other">دیگر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رقم (روپے)</label>
+                    <input type="number" id="incomeAmount" placeholder="0" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>دہندہ کا نام</label>
+                    <input type="text" id="donorName" placeholder="نام درج کریں" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>تاریخ</label>
+                    <input type="date" id="incomeDate" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>تفصیل (اختیاری)</label>
+                    <textarea id="incomeNote" placeholder="مزید تفصیل..." class="input-field"></textarea>
+                </div>
+                <button onclick="addIncome()" class="btn btn-primary btn-full">رقم شامل کریں</button>
+            </div>
+
+            <div class="section">
+                <h2>📋 ماہانہ چندہ دہندگان</h2>
+                <div id="monthlyDonors" class="donors-list"></div>
+            </div>
+        </div>
+
+        <!-- Expense Page -->
+        <div id="expensePage" class="page">
+            <div class="section">
+                <h2>💸 خرچ شامل کریں</h2>
+                <div class="form-group">
+                    <label>خرچ کی قسم</label>
+                    <select id="expenseType" class="input-field">
+                        <option value="electricity">بجلی بل</option>
+                        <option value="gas">گیس بل</option>
+                        <option value="salary">امام کی تنخواہ</option>
+                        <option value="maintenance">دیکھ بھال</option>
+                        <option value="other">دیگر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رقم (روپے)</label>
+                    <input type="number" id="expenseAmount" placeholder="0" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>تاریخ</label>
+                    <input type="date" id="expenseDate" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>تفصیل</label>
+                    <textarea id="expenseNote" placeholder="خرچ کی تفصیل..." class="input-field"></textarea>
+                </div>
+                <button onclick="addExpense()" class="btn btn-primary btn-full">خرچ شامل کریں</button>
+            </div>
+
+            <div class="section">
+                <h2>📋 حالیہ خرچے</h2>
+                <div id="recentExpenses" class="transactions-list"></div>
+            </div>
+        </div>
+
+        <!-- Donors Page -->
+        <div id="donorsPage" class="page">
+            <div class="section">
+                <h2>👥 دہندگان</h2>
+                <div class="search-box">
+                    <input type="text" id="searchDonor" placeholder="دہندہ تلاش کریں..." class="input-field" oninput="searchDonors()">
+                </div>
+                <div id="donorsList" class="donors-list"></div>
+            </div>
+
+            <div class="section">
+                <h2>➕ نیا دہندہ شامل کریں</h2>
+                <div class="form-group">
+                    <label>نام</label>
+                    <input type="text" id="newDonorName" placeholder="دہندہ کا نام" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>موبائل نمبر</label>
+                    <input type="tel" id="newDonorPhone" placeholder="03XX-XXXXXXX" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>پتہ</label>
+                    <input type="text" id="newDonorAddress" placeholder="پتہ" class="input-field">
+                </div>
+                <button onclick="addDonor()" class="btn btn-primary btn-full">دہندہ شامل کریں</button>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reportsPage" class="page">
+            <div class="section">
+                <h2>📊 رپورٹس</h2>
+                <div class="report-buttons">
+                    <button onclick="generateReport('monthly')" class="btn btn-secondary btn-full">ماہانہ رپورٹ</button>
+                    <button onclick="generateReport('yearly')" class="btn btn-secondary btn-full">سالانہ رپورٹ</button>
+                    <button onclick="generateReport('donor')" class="btn btn-secondary btn-full">دہندگان رپورٹ</button>
+                    <button onclick="exportData()" class="btn btn-secondary btn-full">ڈیٹا ایکسپورٹ</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📄 رپورٹ</h2>
+                <div id="reportContent" class="report-content"></div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page">
+            <div class="section">
+                <h2>⚙️ ترتیبات</h2>
+                <div class="form-group">
+                    <label>مسجد کا نام</label>
+                    <input type="text" id="mosqueName" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>نئा پاس ورڈ</label>
+                    <input type="password" id="newPassword" placeholder="نئा پاس ورڈ" class="input-field">
+                </div>
+                <div class="form-group">
+                    <label>پاس ورد تصدیق</label>
+                    <input type="password" id="confirmPassword" placeholder="پاس ورڈ دہرائیں" class="input-field">
+                </div>
+                <button onclick="updateSettings()" class="btn btn-primary btn-full">ترتیبات محفوظ کریں</button>
+                
+                <div class="danger-zone">
+                    <h3>⚠️ خطرناک زون</h3>
+                    <button onclick="clearAllData()" class="btn btn-danger btn-full">سارا ڈیٹا صاف کریں</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button onclick="showPage('dashboard')" class="nav-btn active" data-page="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">ہوم</span>
+            </button>
+            <button onclick="showPage('incomePage')" class="nav-btn" data-page="incomePage">
+                <span class="nav-icon">💵</span>
+                <span class="nav-label">آمدنی</span>
+            </button>
+            <button onclick="showPage('expensePage')" class="nav-btn" data-page="expensePage">
+                <span class="nav-icon">💸</span>
+                <span class="nav-label">خرچ</span>
+            </button>
+            <button onclick="showPage('donorsPage')" class="nav-btn" data-page="donorsPage">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">دہندگان</span>
+            </button>
+            <button onclick="showPage('reportsPage')" class="nav-btn" data-page="reportsPage">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">رپورٹس</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
